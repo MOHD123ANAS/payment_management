@@ -7,7 +7,23 @@ app_license = "mit"
 
 # Apps
 # ------------------
-
+doc_events={
+    "Sales Invoice":{
+        "on_change":"payment_management.automation.cod_payment.create_payment_entry_for_cod",
+        "before_insert":"payment_management.automation.online_payment.set_auto_allocate_advances"
+    }
+}
+after_migrate = [
+    "payment_management.customization.sales_order_custom.create_custom_fields",
+    "payment_management.customization.sales_invoice_custom.create_custom_fields"   
+    
+]
+after_install = ["payment_management.customization.sales_order_custom.create_custom_fields",
+                "payment_management.customization.sales_invoice_custom.create_custom_fields"
+                    ]
+before_uninstall = [    "payment_management.customization.sales_order_custom.delete_custom_fields",
+    "payment_management.customization.sales_invoice_custom.delete_custom_fields" 
+      ]
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page

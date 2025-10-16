@@ -1,0 +1,55 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-10-14 15:07:16.989762",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enable_auto_payment",
+  "cash_receivable_account"
+ ],
+ "fields": [
+  {
+   "depends_on": "eval:doc.enable_auto_payment;",
+   "fieldname": "cash_receivable_account",
+   "fieldtype": "Link",
+   "label": "Cash Receivables",
+   "link_filters": "[[\"Account\",\"account_type\",\"in\",[\"Cash\",null]],[\"Account\",\"is_group\",\"=\",0],[\"Account\",\"account_type\",\"in\",[\"Cash\",null]]]",
+   "mandatory_depends_on": "eval:doc.enable_auto_payment;",
+   "options": "Account"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_auto_payment",
+   "fieldtype": "Check",
+   "label": "Enable Auto Payment"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-10-15 16:45:58.567263",
+ "modified_by": "Administrator",
+ "module": "Payment Management",
+ "name": "Payment Entry Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_seen": 1
+}
